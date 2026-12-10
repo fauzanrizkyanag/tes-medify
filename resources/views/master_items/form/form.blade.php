@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -27,11 +27,11 @@
         <label>Supplier</label>
         <select class="form-control" required name="supplier">
             <option @if($selected == '') selected @endif value="">--Pilih--</option>
-            <option @if($selected == 'Tokopaedi') selected @endif>Tokopaedi</option>
-            <option @if($selected == 'Bukulapuk') selected @endif>Bukulapuk</option>
-            <option @if($selected == 'TokoBagas') selected @endif>TokoBagas</option>
-            <option @if($selected == 'E Commurz') selected @endif>E Commurz</option>
-            <optio @if($selected == 'Blublu') selected @endif>Blublu</option>
+            <option @if($selected == 'Tokopaedi') selected @endif value="Tokopaedi">Tokopaedi</option>
+            <option @if($selected == 'Bukulapuk') selected @endif value="Bukulapuk">Bukulapuk</option>
+            <option @if($selected == 'TokoBagas') selected @endif value="TokoBagas">TokoBagas</option>
+            <option @if($selected == 'E Commurz') selected @endif value="E Commurz">E Commurz</option>
+            <option @if($selected == 'Blublu') selected @endif value="Blublu">Blublu</option>
         </select>
     </div>
 
@@ -40,14 +40,19 @@
         <label>Jenis</label>
         <select class="form-control" required name="jenis">
             <option @if($selected == '') selected @endif value="">--Pilih--</option>
-            <option @if($selected == 'Obat') selected @endif>Obat</option>
-            <option @if($selected == 'Alkes') selected @endif>Alkes</option>
-            <option @if($selected == 'Matkes') selected @endif>Matkes</option>
-            <optio @if($selected == 'Umum') selected @endif>Umum</option>
-            <optio @if($selected == 'ATK') selected @endif>ATK</option>
+            <option @if($selected == 'Obat') selected @endif value="Obat">Obat</option>
+            <option @if($selected == 'Alkes') selected @endif value="Alkes">Alkes</option>
+            <option @if($selected == 'Matkes') selected @endif value="Matkes">Matkes</option>
+            <option @if($selected == 'Umum') selected @endif value="Umum">Umum</option>
+            <option @if($selected == 'ATK') selected @endif value="ATK">ATK</option>
         </select>
     </div>
 
-    <button class="btn btn-primary mt-3">Submit</button>
+    <div class="form-group">
+        <label>Gambar</label>
+        <input class="form-control" required name="gambar" type="file" id="formFile">
+    </div>
+
+    <button class="btn btn-primary mt-3" type="submit">Submit</button>
 
 </form>

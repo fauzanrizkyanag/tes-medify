@@ -19,13 +19,14 @@ class MasterItemsController extends Controller
         $hargamin = $request->hargamin;
         $hargamax = $request->hargamax;
 
-        $data_search = MasterItem::query();
+        $data_search = MasterItem::with('category');
 
         if (!empty($kode)) $data_search = $data_search->where('kode', $kode);
         if (!empty($nama)) $data_search = $data_search->where('nama', 'LIKE', '%' . $nama . '%');
-        if (!empty($hargamin)) $data_search = $data_search->where('harga_beli', '>=', $hargamin)->where('harga_beli', '<=', $hargamax);
+        if (!empty($hargamin)) $data_search = $data_search->where('harga_beli', '>=', $hargamin);
+        if (!empty($hargamax)) $data_search = $data_search->where('harga_beli', '<=', $hargamax);
 
-        $data_search = $data_search->select('kode', 'nama', 'jenis', 'harga_beli', 'laba', 'supplier')->orderBy('id')->get();
+        $data_search = $data_search->select('kode', 'nama', 'category_id', 'harga_beli', 'laba', 'supplier')->orderBy('id')->get();
 
 
         return json_encode([
@@ -54,6 +55,16 @@ class MasterItemsController extends Controller
 
     public function formSubmit(Request $request, $method, $id = 0)
     {
+
+        $request->validate([
+            'nama' => 'required',
+            'harga_beli' => 'required|numeric',
+            'laba' => 'required|numeric',
+            'supplier' => 'required',
+            'jenis' => 'required',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
         if ($method == 'new') {
             $data_item = new MasterItem;
             $kode = MasterItem::count('id');
@@ -65,12 +76,16 @@ class MasterItemsController extends Controller
             $kode = $data_item->kode;
         }
 
+        $imageName = time() . '.' . $request->gambar->extension();
+
+        $request->gambar->move(public_path('images'), $imageName);
         $data_item->nama = $request->nama;
         $data_item->harga_beli = $request->harga_beli;
         $data_item->laba = $request->laba;
         $data_item->kode = $kode;
         $data_item->supplier = $request->supplier;
-        $data_item->jenis = $request->jenis;
+        $data_item->category_id = $request->jenis;
+        $data_item->gambar = $imageName;
         $data_item->save();
 
         return redirect('master-items');
@@ -82,34 +97,33 @@ class MasterItemsController extends Controller
         return redirect('master-items');
     }
 
-    public function updateRandomData()
-    {
-        $data = MasterItem::get();
-        foreach($data as $item)
-        {
-            $kode = $item->id;
-            $kode = str_pad($kode, 5, '0', STR_PAD_LEFT);
+    // public function updateRandomData()
+    // {
+    //     $data = MasterItem::get();
+    //     foreach ($data as $item) {
+    //         $kode = $item->id;
+    //         $kode = str_pad($kode, 5, '0', STR_PAD_LEFT);
 
-            $item->harga_beli = rand(100,1000000);
-            $item->laba = rand(10,99);
-            $item->kode = $kode;
-            $item->supplier = $this->getRandomSupplier();
-            $item->jenis = $this->getRandomJenis();
-            $item->save();
-        }
-    }
+    //         $item->harga_beli = rand(100, 1000000);
+    //         $item->laba = rand(10, 99);
+    //         $item->kode = $kode;
+    //         $item->supplier = $this->getRandomSupplier();
+    //         $item->jenis = $this->getRandomJenis();
+    //         $item->save();
+    //     }
+    // }
 
-    private function getRandomSupplier()
-    {
-        $array = ['Tokopaedi','Bukulapuk','TokoBagas','E Commurz','Blublu'];
-        $random = rand(0,4);
-        return $array[$random];
-    }
+    // private function getRandomSupplier()
+    // {
+    //     $array = ['Tokopaedi', 'Bukulapuk', 'TokoBagas', 'E Commurz', 'Blublu'];
+    //     $random = rand(0, 4);
+    //     return $array[$random];
+    // }
 
-    private function getRandomJenis()
-    {
-        $array = ['Obat','Alkes','Matkes','Umum','ATK'];
-        $random = rand(0,4);
-        return $array[$random];
-    }
+    // private function getRandomJenis()
+    // {
+    //     $array = ['Obat', 'Alkes', 'Matkes', 'Umum', 'ATK'];
+    //     $random = rand(0, 4);
+    //     return $array[$random];
+    // }
 }

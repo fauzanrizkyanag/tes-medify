@@ -15,12 +15,15 @@ return new class extends Migration
     {
         Schema::create('master_items', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')
+                ->constrained()
+                ->restrictOnDelete();
             $table->string('kode');
             $table->string('nama');
             $table->integer('harga_beli');
             $table->integer('laba');
             $table->string('supplier');
-            $table->string('jenis');
+            $table->string('gambar');
             $table->timestamps();
             $table->softDeletes();
         });

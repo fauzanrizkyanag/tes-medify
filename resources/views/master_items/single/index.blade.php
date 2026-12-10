@@ -11,6 +11,7 @@
                 <div class="card-header">Master Item</div>
 
                 <div class="card-body">
+                    <img src="{{ URL::to('/images')}}/{{ $data->gambar }}" class="img-fluid">
                     <table>
                         <tr>
                             <th>Nama</th>
